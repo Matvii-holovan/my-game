@@ -34,13 +34,17 @@
 }
 
 .game-card{
+  
   background-image: url('../images/background.jpg');
-  // background-size: cover;
-  // background-position: center;
+    background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
+  
   min-height: 100dvh;
 
   .card{
+    max-width: 360px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,8 +62,24 @@
     margin-bottom: 16px;
     margin-top: 122px;
   }
-
+  .text-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #a0955d;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 16px;
+    width: 100%;
+    border-radius: 30px;
+  }
 .resources {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  background-color: #aca47b;
+  padding: 8px;
+  border-radius: 30px;
 }
 
 .resources-list {
@@ -69,18 +89,81 @@
 .resource {
 }
 .title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 .text {
+  
+  // background-color: #a0955d;
+  font-size: 16px;
+  line-height: 1.5;
+  width: 100%;
+  margin-bottom: 16px;
 }
 .subtitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+
 }
 .buttons-list {
   display: flex;
   gap: 16px;
+  margin-bottom: 16px;
 
 }
-.button-item {
+.button-item {background-color: #fbeee0;
+  border: 2px solid #422800;
+  border-radius: 30px;
+  box-shadow: #422800 4px 4px 0 0;
+  color: #422800;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 0 18px;
+  line-height: 50px;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  &:hover {
+  background-color: #fff;
+}
 
+&:active {
+  box-shadow: #422800 2px 2px 0 0;
+  transform: translate(2px, 2px);
 }
 
 }
+
+}
+
+
+
+
+/* CSS */
+// .button-74 {
+//   background-color: #fbeee0;
+//   border: 2px solid #422800;
+//   border-radius: 30px;
+//   box-shadow: #422800 4px 4px 0 0;
+//   color: #422800;
+//   cursor: pointer;
+//   display: inline-block;
+//   font-weight: 600;
+//   font-size: 18px;
+//   padding: 0 18px;
+//   line-height: 50px;
+//   text-align: center;
+//   text-decoration: none;
+//   user-select: none;
+//   -webkit-user-select: none;
+//   touch-action: manipulation;
+
+  
+// }
+
