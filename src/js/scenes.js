@@ -44,18 +44,37 @@ const scenes = {
 
   forest: {
     name: 'Scene 3',
-    description: 'This is the third scene.',
-    image: 'scene3.jpg',
+    description: 'Ти бачиш стежку що веде в темний ліс. Чи підеш ти туди?',
+    image: 'forest.jpg',
     eventId: 'forest',
     choices: {
       yes: {
         text: 'Give a coin',
-        effects: { coins: -1 },
-        next: 'random',
+        effects: {},
+        next: 'mysteriousMeeting',
       },
 
       no: {
         text: 'Refuse',
+        effects: {},
+        next: 'random',
+      },
+    },
+  },
+  mysteriousMeeting: {
+    name: 'Scene 4',
+    description:
+      'Ти зустрів загадкову постать у темному лісі. Вона пропонує тобі угоду. Чи приймеш ти її?',
+    image: 'dog.jpg',
+    eventId: 'mysteriousMeeting',
+    choices: {
+      yes: {
+        text: 'Accept the deal',
+        effects: {},
+        next: 'random',
+      },
+      no: {
+        text: 'Decline',
         effects: {},
         next: 'random',
       },

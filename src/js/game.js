@@ -4,13 +4,23 @@ let currentSceneId = 'devil';
 
 function startGame() {
   showScene(currentSceneId);
-  showDescription(currentSceneId);
 }
 
+let lastRandomSceneId = null;
 function getRandomSceneId() {
-  const randomIndex = Math.floor(Math.random() * scenesPool.length);
+  let availableScenes = scenesPool.filter(
+    sceneId => sceneId !== lastRandomSceneId
+  );
 
-  return scenesPool[randomIndex];
+  if (availableScenes.length === 0) {
+    availableScenes = [...scenesPool];
+  }
+
+  const randomIndex = Math.floor(Math.random() * availableScenes.length);
+
+  lastRandomSceneId = availableScenes[randomIndex];
+
+  return lastRandomSceneId;
 }
 
 function showDescription(sceneId) {
@@ -28,7 +38,7 @@ function showDescription(sceneId) {
 
 function showScene(sceneId) {
   const scene = scenes[sceneId];
-
+  currentSceneId = sceneId;
   if (!scene) {
     console.error('Сцену не знайдено:', sceneId);
     return;
@@ -40,7 +50,6 @@ function showScene(sceneId) {
   if (scene.image) {
     imgElement.src = sceneImage[sceneId] || '';
     imgElement.alt = scene.title || 'Scene Image';
-    console.log('це текст сцени:', imgElement.alt);
   } else {
     console.error(`Image for scene "${sceneId}" not found.`);
   }
@@ -48,10 +57,8 @@ function showScene(sceneId) {
 
 function chooseyes() {
   const currentScene = scenes[currentSceneId];
-
   if (currentScene?.choices?.yes) {
     const nextSceneId = currentScene.choices.yes.next;
-
     if (nextSceneId === 'random') {
       showScene(getRandomSceneId());
     } else if (nextSceneId) {
