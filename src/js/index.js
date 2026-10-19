@@ -1,4 +1,4 @@
-import { startGame, chooseyes, chooseno, showimg, changeImg } from './game.js';
+import { startGame, chooseyes, chooseno } from './game.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   startGame();

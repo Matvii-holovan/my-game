@@ -5,7 +5,7 @@
 
 .game-card {
   background-image: url('../images/background.jpg');
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
 
@@ -27,7 +27,7 @@
     border-radius: 30%;
     overflow: hidden;
     margin-bottom: 16px;
-    margin-top: 122px;
+    margin-top: 288px;
   }
   .text-card {
     display: flex;

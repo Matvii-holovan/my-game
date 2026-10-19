@@ -4,6 +4,26 @@ let currentSceneId = 'devil';
 
 function startGame() {
   showScene(currentSceneId);
+  showDescription(currentSceneId);
+}
+
+function getRandomSceneId() {
+  const randomIndex = Math.floor(Math.random() * scenesPool.length);
+
+  return scenesPool[randomIndex];
+}
+
+function showDescription(sceneId) {
+  const scene = scenes[sceneId];
+  if (!scene.description) {
+    console.error('текст не знайдено:', sceneId);
+    return;
+  }
+  console.log(`Description for scene "${sceneId}":`, scene.description);
+  if (scene && scene.description) {
+    const descriptionElement = document.getElementById('sceneDescription');
+    descriptionElement.textContent = scene.description;
+  }
 }
 
 function showScene(sceneId) {
@@ -13,8 +33,7 @@ function showScene(sceneId) {
     console.error('Сцену не знайдено:', sceneId);
     return;
   }
-
-  currentSceneId = sceneId;
+  showDescription(sceneId);
 
   const imgElement = document.getElementById('sceneImage');
 
@@ -30,13 +49,13 @@ function showScene(sceneId) {
 function chooseyes() {
   const currentScene = scenes[currentSceneId];
 
-  if (currentScene && currentScene.choices && currentScene.choices.yes) {
+  if (currentScene?.choices?.yes) {
     const nextSceneId = currentScene.choices.yes.next;
-    if (nextSceneId) {
-      currentSceneId = nextSceneId;
-      showScene(currentSceneId);
-    } else {
-      console.log("No next scene defined for 'yes' choice.");
+
+    if (nextSceneId === 'random') {
+      showScene(getRandomSceneId());
+    } else if (nextSceneId) {
+      showScene(nextSceneId);
     }
   } else {
     console.error(`No 'yes' choice available for scene "${currentSceneId}".`);
@@ -45,17 +64,18 @@ function chooseyes() {
 
 function chooseno() {
   const currentScene = scenes[currentSceneId];
-  if (currentScene && currentScene.choices && currentScene.choices.no) {
+
+  if (currentScene?.choices?.no) {
     const nextSceneId = currentScene.choices.no.next;
-    if (nextSceneId) {
-      currentSceneId = nextSceneId;
-      showScene(currentSceneId);
-    } else {
-      console.log("No next scene defined for 'no' choice.");
+
+    if (nextSceneId === 'random') {
+      showScene(getRandomSceneId());
+    } else if (nextSceneId) {
+      showScene(nextSceneId);
     }
   } else {
     console.error(`No 'no' choice available for scene "${currentSceneId}".`);
   }
 }
 
-export { startGame, chooseyes, chooseno, showimg, changeImg };
+export { startGame, chooseyes, chooseno, showScene };
