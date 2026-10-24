@@ -2,6 +2,8 @@ import { scenes, scenesPool } from './scenes.js';
 import { sceneImage } from './images.js';
 let currentSceneId = 'devil';
 
+fun;
+
 function startGame() {
   showScene(currentSceneId);
 }
