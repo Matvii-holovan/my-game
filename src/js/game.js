@@ -10,7 +10,7 @@ function showScene(sceneId) {
     return;
   }
   showDescription(sceneId);
-
+  showResource(sceneId);
   const imgElement = document.getElementById('sceneImage');
 
   if (scene.image) {
@@ -25,14 +25,22 @@ function startGame() {
   showScene(currentSceneId);
 }
 
-function showResource() {
-  const scene = scenes[sceneId];
+let coinsCounter = 3;
 
-  if (!scene.choices.yes.effects) {
+function showResource(sceneId) {
+  const scene = scenes[sceneId];
+  const sceneEfecte = scene.choices.yes.effects.coins;
+  const coinsElem = document.getElementById('coins');
+  const currentNumber = coinsCounter + sceneEfecte;
+  coinsCounter = currentNumber;
+  if (!scene.choices.yes.effects.coins) {
     console.error('немає ефекту:', sceneId);
     return;
   }
-  console.log('ефект:');
+  console.log(`for scene "${sceneId}":`, scene.choices.yes.effects);
+  if (scene && scene.choices.yes.effects.coins) {
+    coinsElem.textContent = currentNumber;
+  }
 }
 
 let lastRandomSceneId = null;

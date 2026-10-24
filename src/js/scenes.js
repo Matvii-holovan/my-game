@@ -10,7 +10,7 @@ const scenes = {
     choices: {
       yes: {
         text: 'Accept the deal',
-        effects: {},
+        effects: { coins: -1 },
         next: 'random',
       },
       no: {
@@ -36,7 +36,7 @@ const scenes = {
 
       no: {
         text: 'Refuse',
-        effects: {},
+        effects: { coins: +1 },
         next: 'random',
       },
     },
@@ -50,7 +50,7 @@ const scenes = {
     choices: {
       yes: {
         text: 'Give a coin',
-        effects: {},
+        effects: { coins: +1 },
         next: 'mysteriousMeeting',
       },
 
@@ -70,7 +70,7 @@ const scenes = {
     choices: {
       yes: {
         text: 'Accept the deal',
-        effects: {},
+        effects: { coins: +1 },
         next: 'random',
       },
       no: {
