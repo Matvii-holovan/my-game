@@ -2,11 +2,30 @@ import { scenes, scenesPool } from './scenes.js';
 import { sceneImage } from './images.js';
 let currentSceneId = 'devil';
 
-fun;
+function showScene(sceneId) {
+  const scene = scenes[sceneId];
+  currentSceneId = sceneId;
+  if (!scene) {
+    console.error('Сцену не знайдено:', sceneId);
+    return;
+  }
+  showDescription(sceneId);
+
+  const imgElement = document.getElementById('sceneImage');
+
+  if (scene.image) {
+    imgElement.src = sceneImage[sceneId] || '';
+    imgElement.alt = scene.title || 'Scene Image';
+  } else {
+    console.error(`Image for scene "${sceneId}" not found.`);
+  }
+}
 
 function startGame() {
   showScene(currentSceneId);
 }
+
+
 
 let lastRandomSceneId = null;
 function getRandomSceneId() {
@@ -35,25 +54,6 @@ function showDescription(sceneId) {
   if (scene && scene.description) {
     const descriptionElement = document.getElementById('sceneDescription');
     descriptionElement.textContent = scene.description;
-  }
-}
-
-function showScene(sceneId) {
-  const scene = scenes[sceneId];
-  currentSceneId = sceneId;
-  if (!scene) {
-    console.error('Сцену не знайдено:', sceneId);
-    return;
-  }
-  showDescription(sceneId);
-
-  const imgElement = document.getElementById('sceneImage');
-
-  if (scene.image) {
-    imgElement.src = sceneImage[sceneId] || '';
-    imgElement.alt = scene.title || 'Scene Image';
-  } else {
-    console.error(`Image for scene "${sceneId}" not found.`);
   }
 }
 
