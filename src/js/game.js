@@ -25,7 +25,15 @@ function startGame() {
   showScene(currentSceneId);
 }
 
+function showResource() {
+  const scene = scenes[sceneId];
 
+  if (!scene.choices.yes.effects) {
+    console.error('немає ефекту:', sceneId);
+    return;
+  }
+  console.log('ефект:');
+}
 
 let lastRandomSceneId = null;
 function getRandomSceneId() {
