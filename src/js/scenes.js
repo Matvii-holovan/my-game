@@ -27,6 +27,7 @@ const scenes = {
     description: 'This is the first scene.',
     image: 'beggar.jpg',
     eventId: 'beggar',
+    repeatable: true,
     choices: {
       yes: {
         text: 'Give a coin',
@@ -47,6 +48,7 @@ const scenes = {
     description: 'Ти бачиш стежку що веде в темний ліс. Чи підеш ти туди?',
     image: 'forest.jpg',
     eventId: 'forest',
+    repeatable: true,
     choices: {
       yes: {
         text: 'Give a coin',
@@ -56,7 +58,7 @@ const scenes = {
 
       no: {
         text: 'Refuse',
-        effects: {},
+        effects: { coins: -1 },
         next: 'random',
       },
     },
@@ -75,11 +77,32 @@ const scenes = {
       },
       no: {
         text: 'Decline',
-        effects: {},
+        effects: { coins: -1 },
+        next: 'random',
+      },
+    },
+  },
+  blacksmith: {
+    name: 'Scene 5',
+    title: 'The blacksmith',
+    description: 'This is the first scene.',
+    image: 'blacksmith.jpg',
+    eventId: 'blacksmith',
+    repeatable: true,
+    choices: {
+      yes: {
+        text: 'Give a coin',
+        effects: { coins: -1 },
+        next: 'random',
+      },
+
+      no: {
+        text: 'Refuse',
+        effects: { coins: +1 },
         next: 'random',
       },
     },
   },
 };
 
-const scenesPool = ['beggar', 'devil', 'forest'];
+const scenesPool = ['beggar', 'devil', 'forest', 'blacksmith'];

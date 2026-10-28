@@ -1,5 +1,6 @@
 import { scenes, scenesPool } from './scenes.js';
 import { sceneImage } from './images.js';
+import { gameState } from './gameState.js';
 let currentSceneId = 'devil';
 
 function showScene(sceneId) {
@@ -10,7 +11,6 @@ function showScene(sceneId) {
     return;
   }
   showDescription(sceneId);
-  showResource(sceneId);
   const imgElement = document.getElementById('sceneImage');
 
   if (scene.image) {
@@ -27,18 +27,33 @@ function startGame() {
 
 let coinsCounter = 3;
 
-function showResource(sceneId) {
+function changeResourceCoinsYes(sceneId) {
   const scene = scenes[sceneId];
-  const sceneEfecte = scene.choices.yes.effects.coins;
+  const sceneEffecte = scene.choices.yes.effects.coins;
   const coinsElem = document.getElementById('coins');
-  const currentNumber = coinsCounter + sceneEfecte;
-  coinsCounter = currentNumber;
+  const currentNumber = (gameState.resources.coins += sceneEffecte);
   if (!scene.choices.yes.effects.coins) {
     console.error('немає ефекту:', sceneId);
     return;
   }
   console.log(`for scene "${sceneId}":`, scene.choices.yes.effects);
   if (scene && scene.choices.yes.effects.coins) {
+    coinsElem.textContent = currentNumber;
+  }
+}
+
+function changeResourceCoinsNo(sceneId) {
+  const scene = scenes[sceneId];
+  const sceneEffecte = scene.choices.no.effects.coins;
+  const coinsElem = document.getElementById('coins');
+  const currentNumber = (gameState.resources.coins += sceneEffecte);
+  console.log(coins);
+  if (!scene.choices.no.effects.coins) {
+    console.error('немає ефекту:', sceneId);
+    return;
+  }
+  console.log(`for scene "${sceneId}":`, scene.choices.no.effects);
+  if (scene && scene.choices.no.effects.coins) {
     coinsElem.textContent = currentNumber;
   }
 }
@@ -75,6 +90,10 @@ function showDescription(sceneId) {
 
 function chooseyes() {
   const currentScene = scenes[currentSceneId];
+  const currentSceneEffect = currentScene.choices.yes.effects.coins;
+  if (currentSceneEffect) {
+    changeResourceCoinsYes(currentSceneId);
+  }
   if (currentScene?.choices?.yes) {
     const nextSceneId = currentScene.choices.yes.next;
     if (nextSceneId === 'random') {
@@ -89,7 +108,12 @@ function chooseyes() {
 
 function chooseno() {
   const currentScene = scenes[currentSceneId];
-
+  const currentSceneEffect = currentScene.choices.no.effects.coins;
+  if (currentSceneEffect) {
+    changeResourceCoinsNo(currentSceneId);
+  } else {
+    console.error('ефектів немає', currentScene);
+  }
   if (currentScene?.choices?.no) {
     const nextSceneId = currentScene.choices.no.next;
 
